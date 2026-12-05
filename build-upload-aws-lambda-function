@@ -27,9 +27,17 @@ download_url="https://github.com/gohugoio/hugo/releases/download/v${hugo_version
 
 # Hugo extended was not available before 0.43
 
-# Hugo zip format changes on 0.21 0.16, and change download URL on 0.17 0.16 and before, so we have to treat them differently:
+# Hugo zip format changes on 0.21 0.16, and change download URL on 0.103 0.17 0.16 and before, so we have to treat them differently:
 
-if [ $(ver_compare $hugo_version) -ge $(ver_compare 0.43) ] ; then
+if [ $(ver_compare $hugo_version) -ge $(ver_compare 0.103) ] ; then
+    download_url="https://github.com/gohugoio/hugo/releases/download/v${hugo_version}/hugo_extended_${hugo_version}_linux-amd64.tar.gz"
+    (
+     cd $tmpdir
+     wget -qO hugo.tar.gz $download_url
+     tar xvzf hugo.tar.gz
+     zip -r9 $zipfile hugo
+    )
+elif [ $(ver_compare $hugo_version) -ge $(ver_compare 0.43) ] ; then
     (
      cd $tmpdir
      wget -qO hugo.tar.gz $download_url

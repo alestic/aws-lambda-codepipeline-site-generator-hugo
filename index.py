@@ -1,4 +1,4 @@
-#!/usr/bin/python3.9
+#!/usr/bin/python3.15
 #
 # AWS Lambda function static site generator plugin: Hugo
 #
