@@ -36,7 +36,7 @@ CloudFormation template, specify:
   Lambda function ZIP file.  E.g.,
   "lambda/aws-lambda-site-generator-hugo.zip"
 
-- **GeneratorLambdaFunctionRuntime** - "python2.7"
+- **GeneratorLambdaFunctionRuntime** - "python3.15"
 
 - **GeneratorLambdaFunctionHandler** - "index.handler"
 
